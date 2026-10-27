@@ -1,0 +1,9 @@
+coder,kappa,ci_lo,ci_hi
+typesafe,0.8108,0.8008,0.8208
+gpt-5,0.836,0.8272,0.8445
+embed_logreg_cv,0.768,0.7565,0.7794
+embed_zeroshot,0.5539,0.5382,0.5692
+ceiling,0.7849,0.7746,0.7948
+typesafe - human ceiling,0.0259,0.0192,0.0324
+typesafe - gpt-5,-0.0252,-0.0319,-0.0185
+typesafe - embed_logreg_cv,0.0428,0.0331,0.0525

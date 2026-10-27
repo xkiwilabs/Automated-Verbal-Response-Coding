@@ -1,0 +1,102 @@
+[
+  {
+    "model_name": "Gemma-4-26B-MoE",
+    "model_version": "large",
+    "model_provider": "vLLM",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "gemma-4-26b-a4b.csv",
+    "date_time": "20260423_153926",
+    "source_filename": "response_data_large_classified_20260423_153926.csv"
+  },
+  {
+    "model_name": "claude-haiku",
+    "model_version": "claude-haiku-4-5",
+    "model_provider": "Anthropic",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "claude-haiku-4-5.csv",
+    "date_time": "20260424_105744",
+    "source_filename": "response_data_claude-haiku-4-5_classified_20260424_105744.csv"
+  },
+  {
+    "model_name": "gpt-5-mini",
+    "model_version": "gpt-5-mini",
+    "model_provider": "OpenAI",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "gpt-5-mini.csv",
+    "date_time": "20260424_131044",
+    "source_filename": "response_data_gpt-5-mini_classified_20260424_131044.csv"
+  },
+  {
+    "model_name": "gpt-5-nano",
+    "model_version": "gpt-5-nano",
+    "model_provider": "OpenAI",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "gpt-5-nano.csv",
+    "date_time": "20260424_131251",
+    "source_filename": "response_data_gpt-5-nano_classified_20260424_131251.csv"
+  },
+  {
+    "model_name": "gpt-5",
+    "model_version": "gpt-5",
+    "model_provider": "OpenAI",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "gpt-5.csv",
+    "date_time": "20260424_131324",
+    "source_filename": "response_data_gpt-5_classified_20260424_131324.csv"
+  },
+  {
+    "model_name": "claude-opus",
+    "model_version": "claude-opus-4-6",
+    "model_provider": "Anthropic",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "claude-opus-4-6.csv",
+    "date_time": "20260424_131435",
+    "source_filename": "response_data_claude-opus-4-6_classified_20260424_131435.csv"
+  },
+  {
+    "model_name": "claude-sonnet",
+    "model_version": "claude-sonnet-4-6",
+    "model_provider": "Anthropic",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "claude-sonnet-4-6.csv",
+    "date_time": "20260424_094659",
+    "source_filename": "response_data_claude-sonnet-4-6_classified_20260424_094659.csv"
+  },
+  {
+    "model_name": "Gemma4-EB4",
+    "model_version": "small",
+    "model_provider": "vLLM",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "gemma-4-e4b.csv",
+    "date_time": "20260425_100528",
+    "source_filename": "response_data_small_classified_20260425_100528.csv"
+  },
+  {
+    "model_name": "TypeSafe-Jev",
+    "model_version": "jev-latest",
+    "model_provider": "Typesafe",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "typesafe-jev-choice.csv",
+    "date_time": "20260919_130948",
+    "source_filename": "response_data_jev-latest_classified_20260919_130948.csv"
+  },
+  {
+    "model_name": "TypeSafe-Jev-Predicates",
+    "model_version": "jev-latest",
+    "model_provider": "Typesafe-Pred",
+    "input_file": "response_data.csv",
+    "instructions_file": "coder_instructions_new.md",
+    "output_file": "typesafe-jev-predicates.csv",
+    "date_time": "20260919_145345",
+    "source_filename": "response_data_jev-latest_classified_20260919_145345.csv"
+  }
+]

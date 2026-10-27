@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Predicate decomposition: best agreement attained by each composition rule}
+\label{tab:predicate-sweep}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccr}
+\toprule
+Composition rule & Threshold & $\kappa$ & Accuracy (\%) \\
+\midrule
+Codebook order & .60 & .76 & 86.6 \\
+Content before multiple & .55 & .75 & 86.8 \\
+Content first & .60 & .75 & 86.0 \\
+No precedence & -- & .71 & 83.0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize\raggedright \textit{Note.} Each rule was evaluated at thirteen thresholds from .20 to .80. $\kappa$ is the mean against the four human coders and accuracy is against the human consensus. The single eight-way question reaches $\kappa$ = .81 on the same responses. Codebook order applies the precedence the manual states: out of scope, then unclear ordering, then the content categories, then the object test. Content before multiple is the same order, except that \textit{multiple} is assigned only when at least two content predicates also clear the threshold, so a single content reading is never overridden. Content first moves the content categories ahead of \textit{multiple} entirely, so a content predicate above threshold wins outright. No precedence takes whichever predicate scores highest and so has no threshold.\par}
+\end{table}

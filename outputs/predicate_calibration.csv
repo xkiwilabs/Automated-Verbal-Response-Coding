@@ -1,0 +1,4 @@
+condition,coder,n,n_flipped,flipped_conf_median,flipped_conf_mean,flipped_conf_min,flipped_conf_max,reproduced_conf_median,reproduced_conf_mean,flipped_nearest_median,flipped_nearest_mean,reproduced_nearest_median,reproduced_nearest_mean,pct_reproduced_within_near,mannwhitney_u,mannwhitney_p
+single question,typesafe_jev,500,10,0.415,0.388,0.2,0.45,0.98,0.9088,,,,,,,
+decomposed,typesafe_jev_predicates,500,11,0.91,0.8091,0.39,0.99,0.98,0.9004,,,,,,,
+"decomposed, predicate distance to threshold",typesafe_jev_predicates,500,11,,,,,,,0.03,0.0245,0.19,0.1839,24.3,293.5,4.266466884938639e-07

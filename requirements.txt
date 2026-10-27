@@ -1,0 +1,37 @@
+# Everything `python analysis/run_all.py` needs. No API keys, no accounts.
+#
+#     pip install -r requirements.txt
+#
+# These are the versions that actually produced the files committed in outputs/
+# and figures/, read from the interpreter at the end of that run and recorded in
+# outputs/environment.txt. Pinned rather than floored, because the point of this
+# file is to let someone reproduce a specific set of numbers.
+#
+# The first run downloads a sentence-transformer model, about 90 MB, for the
+# supervised embedding classifier used as a control in the calibration analysis.
+# Nothing else here reaches the network.
+
+pandas==3.0.5
+numpy==2.5.3
+matplotlib==3.11.1
+scipy==1.18.1
+scikit-learn==1.9.1
+sentence-transformers==6.1.0
+
+# ---------------------------------------------------------------------------
+# Only for re-running the coders in src/, which costs money and needs keys.
+# Nothing in analysis/ imports any of these, so they stay commented out.
+# ---------------------------------------------------------------------------
+# openai
+# tqdm
+# python-dotenv
+#
+# The published Claude runs set temperature=0.0. anthropic 1.x removed that
+# parameter; models.py detects this, warns, and runs at the API default rather
+# than failing. Pin anthropic<1.0 to reproduce the published sampling. The exact
+# 0.x build was not recorded and cannot be recovered.
+# anthropic<1.0
+#
+# Gemini and Ollama backends exist in models.py but no reported result used
+# either. See src/README.md.
+# google-generativeai

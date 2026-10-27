@@ -1,0 +1,14 @@
+# Written by analysis/run_all.py at the end of a successful run.
+# The environment that produced the files in outputs/ and figures/.
+# Not installed from; see requirements.txt. If the two disagree, this
+# one is the measurement.
+
+python 3.13.13 on Darwin arm64
+
+pandas==3.0.5
+numpy==2.5.3
+matplotlib==3.11.1
+scipy==1.18.1
+scikit-learn==1.9.1
+sentence-transformers==6.1.0
+openpyxl==3.1.5

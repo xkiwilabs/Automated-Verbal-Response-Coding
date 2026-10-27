@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software or these data, please cite the paper below."
+title: "Automated-Verbal-Response-Coding"
+abstract: >-
+  Code, codebook, and per-response labels for a study comparing trained human
+  coders, large language models, a non-generative typed-decision model, and
+  sentence-embedding baselines on the same corpus of open-ended verbal
+  responses, with a focus on which coders can identify the responses that
+  still warrant human review.
+type: software
+authors:
+  - family-names: Alhasan
+    given-names: Ayeh
+  - family-names: Diaz Monfort
+    given-names: M. Paula
+  - family-names: Richardson
+    given-names: Michael
+    name-particle: J.
+    orcid: "https://orcid.org/0000-0001-9159-2774"
+license: MIT
+repository-code: "https://github.com/xkiwilabs/Automated-Verbal-Response-Coding"
+
+# Working title; not final. Update title, year, venue and DOI at acceptance.
+preferred-citation:
+  type: article
+  title: >-
+    Knowing which responses to check: a policy for automated coding of
+    open-ended verbal responses
+  authors:
+    - family-names: Alhasan
+      given-names: Ayeh
+    - family-names: Diaz Monfort
+      given-names: M. Paula
+    - family-names: Richardson
+      given-names: Michael
+      name-particle: J.
+      orcid: "https://orcid.org/0000-0001-9159-2774"
+  year: 2026

@@ -1,0 +1,12 @@
+comparison,comparison_display,estimate,ci_lo,ci_hi,excludes_zero
+gpt-5 minus human ceiling,GPT-5 minus human ceiling,0.05107721027315282,0.04599320272800973,0.05634621466849875,yes
+gpt-5-mini minus human ceiling,GPT-5-mini minus human ceiling,0.042781101262203025,0.03724018046975645,0.04840502578526199,yes
+gpt-5-nano minus human ceiling,GPT-5-nano minus human ceiling,0.001640679675870338,-0.0062150455690002685,0.009387380288354416,no
+claude-opus minus human ceiling,Claude Opus 4.6 minus human ceiling,0.050911293332252305,0.045821758514429226,0.056007257983471455,yes
+claude-sonnet minus human ceiling,Claude Sonnet 4.6 minus human ceiling,0.028137266029958696,0.021913103512570208,0.03408038031282328,yes
+claude-haiku minus human ceiling,Claude Haiku 4.5 minus human ceiling,-0.002332623051136462,-0.010058339441524336,0.005025885585260647,no
+Gemma-4-26B-MoE minus human ceiling,Gemma-4-26B-A4B minus human ceiling,0.03020650111721246,0.023930707414381254,0.03649953309079018,yes
+Gemma4-EB4 minus human ceiling,Gemma-4-E4B minus human ceiling,-0.0012696904077820204,-0.008900762836019137,0.006231405040003557,no
+LLM-LLM minus human-human,LLM-LLM minus human-human,0.07848137060782745,0.07024569396034837,0.0866515697641084,yes
+best LLM (gpt-5) minus zero-shot embedding,best LLM (GPT-5) minus zero-shot embedding,0.2820746688748895,0.2675314820637845,0.29684809489561503,yes
+best LLM (gpt-5) minus supervised embedding,best LLM (GPT-5) minus supervised embedding,0.06799604346916555,0.058292559170794456,0.0775309368767701,yes

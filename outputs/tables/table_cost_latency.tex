@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Time and tokens per response, and what a full run costs}
+\label{tab:cost-latency}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrrrrcr}
+\toprule
+Coder & Seconds (\textit{SD}) & Input & Output & Reasoning & Reasoning (\%) & Full run (h) & Cost (USD) \\
+\midrule
+GPT-5 & 13.49 (7.78) & 1,405 & 612 & 588 & 96 & 16.2 & -- \\
+GPT-5-mini & 6.94 (2.36) & 1,405 & 576 & 564 & 98 & 8.3 & -- \\
+GPT-5-nano & 4.13 (1.83) & 1,405 & 566 & 553 & 98 & 5.0 & -- \\
+Claude Opus 4.6 & 6.52 (3.37) & 1,521 & 203 & -- & -- & 7.8 & 54.74 \\
+Claude Sonnet 4.6 & 4.80 (2.23) & 1,521 & 193 & -- & -- & 5.8 & 32.20 \\
+Claude Haiku 4.5 & 3.67 (0.60) & 1,520 & 330 & -- & -- & 4.4 & 13.69 \\
+Typed decision & 0.67 (0.07) & 1,618 & 80 & 0 & 0 & 0.8 & -- \\
+\bottomrule
+\end{tabular*}
+
+\vspace{2pt}
+{\footnotesize\raggedright \textit{Note.} Latency and token counts are means over 50 responses for the commercial models and over all 4{,}320 for the typed-decision coder. Reasoning tokens are billed as output but are not returned to the caller. Full run projects the mean latency across 4{,}320 responses run one at a time. Cost applies provider list prices at the time of measurement and is shown only where those prices were verified. Measured 2026-09-20; the models tested here will not remain available indefinitely.\par}
+\end{table*}

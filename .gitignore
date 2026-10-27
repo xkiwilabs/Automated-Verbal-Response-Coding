@@ -1,0 +1,97 @@
+# ---------------------------------------------------------------------------
+# Credentials. Nothing matching these has ever been committed; keep it that way.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+.env.local
+*.key
+*.pem
+secrets.*
+credentials.*
+
+# ---------------------------------------------------------------------------
+# AI coding-assistant state and instructions.
+#
+# This repository ships with the paper, so it carries the study and nothing
+# about how it was worked on. Assistant config, transcripts, agent scratch
+# directories and per-repo instruction files all stay out, including ones from
+# tools that do not exist yet: the patterns below are deliberately broader than
+# anything currently in use, because an over-broad ignore here costs nothing
+# and a miss costs a public commit.
+# ---------------------------------------------------------------------------
+.claude/
+.claude*
+**/.claude/
+**/.claude*
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+.mcp.json
+.superpowers/
+.agent-coord/
+AGENTS.md
+AGENT.md
+**/AGENTS.md
+GEMINI.md
+.gemini/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.aider*
+.codex/
+.continue/
+.copilot/
+.github/copilot-instructions.md
+.roo/
+.clinerules
+.goose/
+.opencode/
+.gptignore
+.ai/
+.llm/
+
+# ---------------------------------------------------------------------------
+# The raw text behind every stability call. Content-addressed by SHA-1, so it
+# deduplicates, but a visible-reasoning model still produces one file per
+# distinct chain of thought and the directory runs to thousands. The labels,
+# timings and token counts are in outputs/stability_runs.csv, which is
+# committed; this is here so a flip can be read rather than guessed at.
+# ---------------------------------------------------------------------------
+outputs/stability_raw/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# LaTeX build products, if you compile a table fragment on its own to check it
+# ---------------------------------------------------------------------------
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
