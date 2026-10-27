@@ -3,10 +3,6 @@
 Which script and which output file produce each number, table and figure in the
 paper.
 
-> **Figure and table numbers track the current manuscript and have changed more
-> than once during drafting.** The script-to-output pairings are the durable
-> part. If a number below disagrees with the manuscript, trust the filename.
-
 Everything here runs from committed files alone: no credentials, no provider
 account, no cost. `python analysis/run_all.py` runs all twenty-one steps in
 order and stops at the first failure rather than leaving a half-rebuilt set of

@@ -14,16 +14,102 @@ of them can tell you where they are likely to be wrong.
 
 **Alhasan, A., Diaz Monfort, M. P., & Richardson, M. J.** *Knowing which
 responses to check: a policy for automated coding of open-ended verbal
-responses.* (working title; in preparation)
+responses.* (in preparation)
 
----
+## Main results
 
-> **Private and pre-publication.** Becomes public at acceptance. Table and
-> figure numbering in [`reproduction.md`](reproduction.md) tracks the current
-> manuscript and has changed more than once; the script-to-output pairings are
-> the durable part.
+The four human coders agreed with one another at a mean Cohen's κ of .78, and
+the paper treats that as the reliability ceiling. All eight language models and
+the typed-decision coder reached or exceeded it, with κ from .78 to .84. The
+embedding classifier trained on the human labels came within .02 of the ceiling,
+while the zero-shot and nearest-centroid embedding coders reached only .55. The
+embedding coders fell furthest behind on the categories the codebook defines by
+the structure of a response rather than by its wording.
 
----
+![Pairwise agreement between all coders, and each automated coder's mean agreement with the four human coders](figures/fig2_agreement.png)
+
+*Fig. 2. (a) Pairwise κ between all 16 coders. (b) Each automated coder's mean κ
+with the four human coders, against the human ceiling (.78) and the agreement
+among the language models (.86).*
+
+Six of the eight language models return no probability with their labels, so
+they cannot indicate which of their labels a human should check. The
+typed-decision coder's confidence was lowest where the four humans disagreed. It
+fell from .95 on responses all four labelled the same to .59 on responses all
+four labelled differently. Ranking the responses by that confidence and sending
+the least-confident 20% to a human reviewer caught 78.8% of the coder's errors,
+and raised its agreement with the human consensus on the remaining responses from
+91.9% to 98.0%. Gemma-4-26B-A4B's probabilities, 93.8% of which lay above .99,
+caught 69.0% of its errors at the same review fraction.
+
+![Errors caught and agreement on the unreviewed responses as more responses are sent to a human reviewer](figures/fig6_triage.png)
+
+*Fig. 6. Errors caught (top) and agreement on the unreviewed responses (bottom)
+as the share sent to a human reviewer grows, least confident first, for the
+typed-decision coder and Gemma-4-26B-A4B.*
+
+### Box 1. Recommended policy for automated coding of open-ended verbal responses
+
+The procedure the paper derives from these results, reproduced from its Box 1.
+
+```mermaid
+flowchart LR
+    cb["<b>Codebook</b><br/>written for humans"] --> auto["<b>Automated</b><br/><b>coding</b>"] --> lr["<b>Label</b><br/><b>and rank</b>"]
+    lr -->|"A: route A not yet run on this scheme"| a1["<b>Human coding</b><br/>5–10% random"] --> a2["<b>Set f</b>, code<br/>hardest f"] --> rep["<b>Report</b>"]
+    lr -->|"B: route A already run on this scheme"| b1["<b>Flag</b><br/>the disputed"] --> b2["<b>Sensitivity</b><br/>with and without"] --> rep
+    classDef automated fill:#e3ecf7,stroke:#1f4e8c,color:#111
+    classDef human fill:#fbeadb,stroke:#c8641e,color:#111
+    class auto,lr,b1,b2 automated
+    class a1,a2 human
+```
+
+**1. Codebook.** Develop the coding scheme for human coders, as for a study
+coded entirely by hand. Do not write it for a model.
+
+**2. Automated coding.** Give every automated coder that codebook verbatim and
+zero-shot. Run three or more automated coders over the whole corpus. Run each
+coder at least twice. Include at least one coder that returns a probability with
+its label. Prefer open-weight models pinned to an exact checkpoint.
+
+**3. Label and rank.** Take the modal label across coders as the label of
+record. Score every response on three signals: disagreement between coders,
+label changes across repeat runs, and the reported probability. Discard any
+probability packed so close to 1 that no threshold can be placed on it. Rank the
+corpus hardest first on these signals. Only a ranking on the reported
+probability was tested here (Fig. 6), so report how the signals were combined.
+
+**4. Take route A or route B.** Take route A unless route A has already been run
+on this scheme. Route B is available only where it has: where the same codebook
+has been through route A on a comparable corpus, in published peer-reviewed work
+that reported per-category human agreement and the automated coders' agreement
+with it. Agreement among the automated coders does not substitute for it, since
+they agree with one another more than they agree with human coders.
+
+- **A1. Human coding, random sample.** Have two or more humans independently
+  code a random sample of 5 to 10% of the corpus from the same codebook.
+- **A2. Set *f* and code the hardest *f*.** From the sample, estimate how often
+  the automated label differs from the human one at each position in the
+  ranking. Find the smallest fraction whose estimated residual falls within the
+  study's tolerance, then add .05 to it. That sum is *f*. Where *f* exceeds the
+  human effort available, set it to what the budget allows and report the
+  residual left at that value. Have two or more humans independently code the
+  hardest *f*, resolve their disagreements by discussion or by a further coder,
+  and take the resolved human label wherever it differs from the automated one.
+- **B1. Flag the disputed.** Flag every response on which the coders did not
+  agree, or on which any coder changed label between runs. Do not resolve them,
+  and keep them in the main analysis.
+- **B2. Sensitivity.** Repeat the study's main analysis twice, once on the full
+  corpus and once with the flagged responses excluded. Where the two disagree,
+  the result rests on responses no coder could settle, and the scheme needs
+  route A.
+
+**5. Report.** Give the number of automated coders and runs, and their agreement
+with one another as κ and as a multi-coder α. On route A, give the sample size,
+*f*, what human coding changed in each, the residual rate with its upper bound,
+and the agreement between the human coders. On route B, give the flagged
+proportion overall and per category, both versions of the main analysis, and a
+statement that no human standard was measured here and that the agreement
+reported is reliability among automated coders, not accuracy.
 
 ## Reproducing the paper needs no credentials
 
@@ -142,9 +228,9 @@ Some things are easier to find if someone points at them.
   identified by an arbitrary `SubjectID` and no recording is distributed.
 - **API keys.** `.env.example` documents which variables exist; the filled-in
   `.env` is never committed.
-- **Superseded analyses.** This repository was initialised fresh rather than
-  filtered from the working analysis repository, so it carries no history of
-  abandoned runs or intermediate states. The published record is the record.
+- **Superseded analyses.** The repository holds the analyses behind the paper,
+  and the few kept beside them that the paper does not report, which
+  `reproduction.md` lists. Abandoned runs and intermediate states are not here.
 
 ## Licence
 

@@ -8,10 +8,8 @@ A few of them are exceptions, described at the bottom.
 
 ## Results the paper reports
 
-Each entry says which element of the paper the file supplies. Deliberately by
-name and not by number: the figures were renumbered twice in a single day while
-this repository was being assembled, and every number written down in a second
-place is a number that goes quietly wrong when the first one moves.
+Each entry names the element of the paper the file supplies. `reproduction.md`
+gives the figure and table numbers.
 
 **`kappa_with_ci.csv`** — agreement between each coder and the four humans, with
 bootstrap intervals. Supplies the agreement summary table and, with the file
