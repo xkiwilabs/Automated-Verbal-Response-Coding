@@ -1,10 +1,9 @@
 """Recompute the three embedding baseline columns in the coding matrix.
 
 Two of the three are trained on the human consensus label, so they are not fixed
-data: change what the humans collectively said and those columns are stale. That
-happened once, when coder 3's remaining 250 labels were recovered and the
-consensus moved on 250 responses. Nothing warned about it, because a stale
-column is still a column full of plausible labels.
+data: change what the humans collectively said and those columns are stale.
+Nothing warns about that, because a stale column is still a column full of
+plausible labels.
 
   embed_zeroshot      argmax cosine to a prototype built from the codebook's own
                       include-examples. Uses no human labels at all, so it does
