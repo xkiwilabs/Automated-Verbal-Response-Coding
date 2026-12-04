@@ -55,8 +55,8 @@ def main():
         ax_a.annotate(f"range {rng:.2f}", xy=(x.iloc[-1], levels[col].iloc[-1]),
                       xytext=(6, -2), textcoords="offset points",
                       fontsize=10, color=colour, va="center")
-    ax_a.set_xlabel("Human coder agreement on the same response (%)", fontsize=12)
-    ax_a.set_ylabel("Mean signal", fontsize=12)
+    ax_a.set_xlabel("Per-item human coder agreement (%)", fontsize=12)
+    ax_a.set_ylabel("Mean confidence score", fontsize=12)
     ax_a.set_ylim(0.55, 1.03)
     ax_a.set_xlim(-6, 118)
     ax_a.set_xticks([0, 17, 33, 50, 100])

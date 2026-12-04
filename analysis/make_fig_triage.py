@@ -103,7 +103,7 @@ def main():
     scorable = consensus != MISSING          # ties have no consensus to score against
 
     coders = [
-        ("typed-decision coder", fs.SIG_TYPED,
+        ("typed-decision coder", fs.PURPLE,
          coder_curve(m, consensus, scorable, code, "typesafe_jev", "confidence",
                      "triage_curve.csv")),
         ("open-weight LLM (Gemma)", fs.SIG_GEMMA,
@@ -120,7 +120,8 @@ def main():
     # Two quantities, two axes. Sharing one would invite a comparison between a
     # share of errors and a level of accuracy, and would flatten the lower panel:
     # the accuracy gain spans a few points and disappears on a 0-100 scale. One
-    # colour per coder across both panels, matching the calibration figure.
+    # colour per coder across both panels, matching the calibration and condition
+    # figures (typed-decision coder purple, open-weight model orange).
     for i, (name, col, (curve, at, unaided, _)) in enumerate(coders):
         x = curve.review_fraction * 100
         ax_e.plot(x, curve.pct_errors_caught, color=col, lw=2.6, label=name)
@@ -159,7 +160,7 @@ def main():
     # solid rather than faint, and the label sits at the top where it is read
     # first. It is an example, not Box 1's rule, which sets f from a sample.
     for ax in (ax_e, ax_a):
-        ax.axvspan(0, xop, color=fs.BLUE, alpha=.07, zorder=0)
+        ax.axvspan(0, xop, color=fs.SLATE, alpha=.07, zorder=0)
         ax.axvline(xop, color=fs.SLATE, lw=1.6, zorder=2)
         ax.grid(axis="y", color="#DDDDDD", lw=.8)
         ax.set_axisbelow(True)

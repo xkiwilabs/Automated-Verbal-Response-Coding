@@ -64,7 +64,8 @@ sit on its own confidence scale. The single-question row supplies the
 confidences the Results give for the typed-decision coder's label changes.
 
 **`condition_tests.csv`** — chi-square and Cramer's V for each experimental
-condition against coder disagreement, with a one-sided 95% upper bound on V from
+condition against disagreement with the human consensus, one row per coder
+(`llm_consensus`, `typesafe_jev`) and condition, with a one-sided 95% upper bound on V from
 the noncentral chi-square (the method is in `analysis/make_fig_condition.py`).
 Supplies the condition figure, together with `human_ties_by_condition.csv`.
 

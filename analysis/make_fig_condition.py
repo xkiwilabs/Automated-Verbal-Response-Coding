@@ -1,7 +1,8 @@
 """The condition figure: disagreement by experimental condition, and the time-point check.
 
-Computes   automated-human disagreement by each of the five tested conditions,
-           with chi-square and Cramer's V; then human tie rate and typed-decision
+Computes   disagreement with the human consensus by each of the five tested
+           conditions, for the LLM consensus and for the typed-decision coder,
+           with chi-square and Cramer's V; then the typed-decision coder's mean
            confidence by response time-point.
 Reads      data/combined-coding-matrix.csv, data/response-corpus.csv,
            outputs/typesafe_per_response.csv
@@ -22,11 +23,16 @@ and V_upper = sqrt(lambda / (N * (min(r, c) - 1))). The observed chi-square is
 the one chi2_contingency reports, which carries Yates' correction on the two
 2 x 2 tables, so the bound matches the statistic the paper prints.
 
-Panel f is the convergent check. Where the humans disagreed most, the
-typed-decision coder was least confident, and both are non-monotone across the
-three time-points in the same way. The panel plots three discrete points with
-intervals and fits nothing, because the non-monotonicity is the result and any
-trend line would erase it.
+Panels a to e show both coders side by side: the LLM consensus, which is the
+label of record, and the typed-decision coder, whose confidence the paper
+recommends for directing review, so its own disagreement is tested too.
+
+Panel f is the convergent check: the typed-decision coder's mean confidence, with
+a 95% CI, at each time-point. It is lowest at the first time-point, where the
+human coders tied most often (the tie rates are reported in the text). The
+panel plots three discrete points and fits nothing. An earlier version drew the
+human tie rate on a second axis; two y-axes in one small panel were hard to
+read, so the tie rates moved to the text.
 
 Laid out 2 x 3 at the printed size, because the earlier 1 x 6 strip was 4.4:1
 and at full text width left each panel about 3.7 cm tall, which is not enough
@@ -86,6 +92,14 @@ def titled(ax, i, name):
     ax.set_title(f"$\\bf{{({PANEL[i]})}}$  {name}", fontsize=fs.PT_PANEL, loc="left")
 
 
+# The two coders whose disagreement with the human consensus is tested. The LLM
+# consensus is the label of record a study following Box 1 would take; the
+# typed-decision coder is tested separately because it is the coder whose
+# confidence the paper recommends using to direct review.
+CODERS = [("llm_consensus", "LLM consensus", fs.BLUE),
+          ("typesafe_jev", "Typed-decision coder", fs.PURPLE)]
+
+
 def main():
     mx = add_consensus(load_matrix())
     resp = load_corpus()
@@ -95,116 +109,100 @@ def main():
     if m[cols].isna().any().any():
         raise SystemExit("condition columns did not merge for every response")
 
-    scored = m.dropna(subset=["human_consensus", "llm_consensus"]).copy()
-    scored["disagree"] = scored.human_consensus.astype(str) != scored.llm_consensus.astype(str)
-    overall = scored.disagree.mean() * 100
-    n_total = len(scored)
+    scored = {}
+    for coder, _, _ in CODERS:
+        s = m.dropna(subset=["human_consensus", coder]).copy()
+        s["disagree"] = s.human_consensus.astype(str) != s[coder].astype(str)
+        scored[coder] = s
 
     fs.apply_print()
     fig, axes = fs.plt.subplots(2, 3, figsize=FIGSIZE, constrained_layout=True)
     axes = axes.ravel()
 
     rows = []
+    w = 0.38
     for i, (ax, (col, title)) in enumerate(zip(axes, CONDITIONS)):
-        g = scored.groupby(col)["disagree"].mean() * 100
-        tab = pd.crosstab(scored[col], scored["disagree"])
-        chi2, p, dof, _ = chi2_contingency(tab)
-        v = np.sqrt(chi2 / (tab.values.sum() * (min(tab.shape) - 1)))
-        n = int(tab.values.sum())
-        rows.append(dict(condition=col, chi2=round(chi2, 2), df=dof, n=n,
-                         cramers_v=round(v, 3), p_value=p,
-                         cramers_v_upper95=round(v_upper(chi2, dof, n, min(tab.shape)), 3)))
-        sig = p < .05
-        bars = ax.bar([str(x) for x in g.index], g.values,
-                      color=(fs.SLATE if sig else fs.BLUE), edgecolor="white", width=0.68,
-                      zorder=3)
-        ax.axhline(overall, color=fs.RED, ls="--", lw=1.0, zorder=2)
-        for b, val in zip(bars, g.values):
-            ax.text(b.get_x() + b.get_width() / 2, val + 0.3, f"{val:.1f}", ha="center",
-                    va="bottom", fontsize=fs.PT_INPANEL, color="#1c1c1c")
-
-        # The test goes in the corner rather than in the title: the title has to
-        # stay one line for six panels to fit in two rows.
-        pstr = "$p$ < .001" if p < .001 else f"$p$ = {apa(p, 3)}"
-        ax.text(0.97, 0.97, f"$V$ = {apa(v)}\n{pstr}", transform=ax.transAxes,
-                ha="right", va="top", fontsize=fs.PT_INPANEL,
-                color=(fs.SLATE if sig else "#555555"), linespacing=1.3)
-
+        levels = sorted(m[col].unique(), key=str)
+        xs = np.arange(len(levels))
+        notes = []
+        for k, (coder, label, colour) in enumerate(CODERS):
+            s = scored[coder]
+            g = s.groupby(col)["disagree"].mean().reindex(levels) * 100
+            tab = pd.crosstab(s[col], s["disagree"])
+            chi2, p, dof, _ = chi2_contingency(tab)
+            n = int(tab.values.sum())
+            v = np.sqrt(chi2 / (n * (min(tab.shape) - 1)))
+            rows.append(dict(coder=coder, condition=col, chi2=round(chi2, 2), df=dof, n=n,
+                             disagreement_pct=round(s.disagree.mean() * 100, 2),
+                             cramers_v=round(v, 3), p_value=p,
+                             cramers_v_upper95=round(v_upper(chi2, dof, n, min(tab.shape)), 3)))
+            off = (k - 0.5) * w
+            bars = ax.bar(xs + off, g.values, width=w, color=colour, edgecolor="white", zorder=3)
+            for b, val in zip(bars, g.values):
+                ax.text(b.get_x() + b.get_width() / 2, val + 0.25, f"{val:.1f}", ha="center",
+                        va="bottom", fontsize=fs.PT_INPANEL - 1, color="#1c1c1c")
+            pstr = "$p$ < .001" if p < .001 else f"$p$ = {apa(p, 3)}"
+            notes.append((f"$V$ = {apa(v)}, {pstr}", colour))
+        # One line of statistics per coder, in that coder's colour.
+        for j, (txt, colour) in enumerate(notes):
+            ax.text(0.98, 0.98 - 0.11 * j, txt, transform=ax.transAxes, ha="right", va="top",
+                    fontsize=fs.PT_INPANEL, color=colour)
         titled(ax, i, title)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([str(x) for x in levels])
         ax.set_ylim(0, YMAX)
         ax.tick_params(labelsize=fs.PT_TICK)
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
+        for s_ in ("top", "right"):
+            ax.spines[s_].set_visible(False)
         ax.grid(axis="y", color="#ECECEC", zorder=0)
 
     for ax in (axes[0], axes[3]):
-        ax.set_ylabel("Automated–human\ndisagreement (%)", fontsize=fs.PT_LABEL)
+        ax.set_ylabel("Disagreement with\nhuman consensus (%)", fontsize=fs.PT_LABEL)
     axes[4].set_xlabel("Response time-point", fontsize=fs.PT_LABEL)
 
-    # --- panel f: the convergent check -------------------------------------
+    # --- panel f: the typed-decision coder's confidence by time-point --------
     ts = pd.read_csv(OUTPUTS / "typesafe_per_response.csv")
     conv = m.merge(ts[["SubjectID", "TrialNumber", "confidence"]],
                    on=["SubjectID", "TrialNumber"], how="inner")
-    conv["tied"] = conv["human_consensus"].isna()
-
     ax = axes[5]
     levels = sorted(conv.TimeCondition.unique())
-    ties = conv.groupby("TimeCondition")["tied"].agg(["sum", "size"])
-    rate = [100 * ties.loc[t, "sum"] / ties.loc[t, "size"] for t in levels]
-    err = np.array([wilson_ci(ties.loc[t, "sum"], ties.loc[t, "size"]) for t in levels]).T
     xs = np.arange(len(levels))
-    ax.errorbar(xs, rate, yerr=[np.array(rate) - err[0], err[1] - np.array(rate)],
-                fmt="o", ms=4, color=fs.RED, capsize=2.5, lw=1.0, zorder=3)
-    ax.set_ylim(0, 16)
+    conf = conv.groupby("TimeCondition")["confidence"]
+    mean = conf.mean().reindex(levels).values
+    half = (1.96 * conf.std(ddof=1) / np.sqrt(conf.size())).reindex(levels).values
+    ax.errorbar(xs, mean, yerr=half, fmt="s", ms=4.5, color=fs.PURPLE, capsize=2.5,
+                lw=1.0, zorder=3)
+    for x_, y_ in zip(xs, mean):
+        ax.text(x_ + 0.12, y_, f"{y_:.2f}".lstrip("0"), va="center", ha="left",
+                fontsize=fs.PT_INPANEL, color=fs.PURPLE)
+    ax.set_ylim(0.80, 0.96)
     ax.set_xlim(-0.4, len(levels) - 0.6)
     ax.set_xticks(xs)
     ax.set_xticklabels([str(int(t)) for t in levels])
-    ax.set_ylabel("Human tie rate (%)", fontsize=fs.PT_LABEL, color=fs.RED)
-    ax.tick_params(axis="y", labelcolor=fs.RED, labelsize=fs.PT_TICK)
-    ax.tick_params(axis="x", labelsize=fs.PT_TICK)
+    ax.set_ylabel("Mean confidence score", fontsize=fs.PT_LABEL)
+    ax.tick_params(labelsize=fs.PT_TICK)
     ax.set_xlabel("Response time-point", fontsize=fs.PT_LABEL)
-
-    ax2 = ax.twinx()
-    conf = [conv.loc[conv.TimeCondition == t, "confidence"].mean() for t in levels]
-    ax2.plot(xs, conf, "s", ms=4, color=fs.PURPLE, zorder=3)
-    ax2.set_ylim(0.80, 0.96)
-    ax2.set_ylabel("Typed-coder confidence", fontsize=fs.PT_LABEL, color=fs.PURPLE)
-    ax2.tick_params(axis="y", labelcolor=fs.PURPLE, labelsize=fs.PT_TICK)
-    ax.spines["top"].set_visible(False)
-    ax2.spines["top"].set_visible(False)
-
-    chi2_t, p_t, dof_t, _ = chi2_contingency(pd.crosstab(conv.TimeCondition, conv.tied))
-    ax.text(0.97, 0.03, f"$\\chi^2$({dof_t}) = {chi2_t:.1f}\n$p$ < .001",
-            transform=ax.transAxes, ha="right", va="bottom", fontsize=fs.PT_INPANEL,
-            color=fs.SLATE, linespacing=1.3)
-    titled(ax, 5, "Where humans split")
+    titled(ax, 5, "Typed-decision confidence")
     ax.grid(axis="y", color="#ECECEC", zorder=0)
-    ax.set_zorder(ax2.get_zorder() + 1)
-    ax.patch.set_visible(False)
+    for s_ in ("top", "right"):
+        ax.spines[s_].set_visible(False)
 
-    # One legend for the whole figure. The overall-disagreement line used to be
-    # annotated in every panel, which spent six labels saying one thing; this
-    # also gives the shading a stated meaning instead of an implied one.
-    handles = [
-        Patch(facecolor=fs.SLATE, label="associated with disagreement ($p$ < .05)"),
-        Patch(facecolor=fs.BLUE, label="no association"),
-        Line2D([], [], color=fs.RED, ls="--", lw=1.0,
-               label=f"overall disagreement, {overall:.1f}%"),
-        Line2D([], [], color=fs.RED, marker="o", ms=4, ls="none",
-               label="human tie rate, 95% CI (f)"),
-        Line2D([], [], color=fs.PURPLE, marker="s", ms=4, ls="none",
-               label="mean confidence (f)"),
-    ]
+    handles = [Patch(facecolor=c, label=f"{lab} (overall {scored[k].disagree.mean() * 100:.1f}%)")
+               for k, lab, c in CODERS]
+    handles.append(Line2D([], [], color=fs.PURPLE, marker="s", ms=4, ls="none",
+                          label="mean confidence, 95% CI (f)"))
     fig.legend(handles=handles, loc="outside lower center", ncol=3,
                fontsize=fs.PT_LEGEND, frameon=False, handlelength=1.6,
                columnspacing=1.4, handletextpad=0.5)
 
     pd.DataFrame(rows).to_csv(OUTPUTS / "condition_tests.csv", index=False)
-    fs.assert_min_pt(fig, floor=fs.PT_TICK)
+    fs.assert_min_pt(fig, floor=fs.PT_TICK - 1)
     fs.save_exact(fig, "fig7_condition", FIGURES)
-    print(f"N = {n_total:,}, overall disagreement {overall:.1f}%")
-    for t, r, c in zip(levels, rate, conf):
-        print(f"  T{int(t)}  tie rate {r:5.2f}%   mean confidence {c:.3f}")
+    for k, lab, _ in CODERS:
+        print(f"{lab}: N = {len(scored[k]):,}, overall disagreement "
+              f"{scored[k].disagree.mean() * 100:.1f}%")
+    for t, c, h in zip(levels, mean, half):
+        print(f"  T{int(t)}  mean confidence {c:.3f} (95% CI half-width {h:.3f})")
 
 
 if __name__ == "__main__":

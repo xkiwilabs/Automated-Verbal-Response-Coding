@@ -30,10 +30,12 @@ typed-decision coder ranked by its confidence and for Gemma-4-26B-A4B ranked by
 the probability it gave its chosen label. The shaded region marks the 20% review
 fraction the Results use as an example operating point.
 
-**`fig7_condition`** — six panels in two rows. The first five put coder
-disagreement against each experimental condition, reporting Cramer's V and not
-significance, because at this sample size a negligible association still clears
-p < .001. Panel f is the convergent check, and it is the one the Results cite:
+**`fig7_condition`** — six panels in two rows. The first five put disagreement
+with the human consensus against each experimental condition, for the LLM
+consensus (blue) and the typed-decision coder (purple) side by side, reporting
+Cramer's V and not significance, because at this sample size a negligible association still clears
+p < .001. Panel f is the convergent check (the typed-decision coder's mean confidence by
+time-point, with 95% CIs; the human tie rates are in the text):
 where the humans split most the typed-decision coder was least confident, and
 neither pattern runs monotonically across the three time-points. Ties peak at
 the earliest stop time (13.1%, against 4.5% and 5.6%) and confidence bottoms out
