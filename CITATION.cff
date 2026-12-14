@@ -11,8 +11,12 @@ type: software
 authors:
   - family-names: Alhasan
     given-names: Ayeh
+    orcid: "https://orcid.org/0009-0001-5180-0804"
   - family-names: Diaz Monfort
     given-names: M. Paula
+  - family-names: Varlet
+    given-names: Manuel
+    orcid: "https://orcid.org/0000-0001-5772-2061"
   - family-names: Richardson
     given-names: Michael
     name-particle: J.
@@ -23,13 +27,17 @@ repository-code: "https://github.com/xkiwilabs/Automated-Verbal-Response-Coding"
 preferred-citation:
   type: article
   title: >-
-    Knowing which responses to check: a policy for automated coding of
-    open-ended verbal responses
+    Accuracy is not enough: AI coding of open-ended responses needs
+    confidence to direct human review
   authors:
     - family-names: Alhasan
       given-names: Ayeh
+      orcid: "https://orcid.org/0009-0001-5180-0804"
     - family-names: Diaz Monfort
       given-names: M. Paula
+    - family-names: Varlet
+      given-names: Manuel
+      orcid: "https://orcid.org/0000-0001-5772-2061"
     - family-names: Richardson
       given-names: Michael
       name-particle: J.

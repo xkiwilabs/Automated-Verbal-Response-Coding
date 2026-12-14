@@ -12,9 +12,9 @@ eight categories, working from the same written codebook. The question the paper
 asks is not only whether the automated coders agree with the humans, but which
 of them can tell you where they are likely to be wrong.
 
-**Alhasan, A., Diaz Monfort, M. P., & Richardson, M. J.** *Knowing which
-responses to check: a policy for automated coding of open-ended verbal
-responses.* (in preparation)
+**Alhasan, A., Diaz Monfort, M. P., Varlet, M., & Richardson, M. J.** *Accuracy
+is not enough: AI coding of open-ended responses needs confidence to direct
+human review.* (under review)
 
 ## Main results
 
@@ -48,7 +48,7 @@ caught 69.0% of its errors at the same review fraction.
 as the share sent to a human reviewer grows, least confident first, for the
 typed-decision coder and Gemma-4-26B-A4B.*
 
-### Box 1. Recommended policy for automated coding of open-ended verbal responses
+### Box 1. Recommended policy for automated coding of open-ended responses
 
 The procedure the paper derives from these results, reproduced from its Box 1.
 
