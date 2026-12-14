@@ -72,11 +72,11 @@ coder at least twice. Include at least one coder that returns a probability with
 its label. Prefer open-weight models pinned to an exact checkpoint.
 
 **3. Label and rank.** Take the modal label across coders as the label of
-record. Score every response on three signals: disagreement between coders,
+record. Score every response on three indicators: disagreement between coders,
 label changes across repeat runs, and the reported probability. Discard any
 probability packed so close to 1 that no threshold can be placed on it. Rank the
-corpus hardest first on these signals. Only a ranking on the reported
-probability was tested here (Fig. 6), so report how the signals were combined.
+corpus hardest first on these indicators. Only a ranking on the reported
+probability was tested here (Fig. 6), so report how the indicators were combined.
 
 **4. Take route A or route B.** Take route A unless route A has already been run
 on this scheme. Route B is available only where it has: where the same codebook
@@ -104,9 +104,11 @@ they agree with one another more than they agree with human coders.
   route A.
 
 **5. Report.** Give the number of automated coders and runs, and their agreement
-with one another as κ and as a multi-coder α. On route A, give the sample size,
-*f*, what human coding changed in each, the residual rate with its upper bound,
-and the agreement between the human coders. On route B, give the flagged
+with one another as κ and as a multi-coder α. Log the prompts, the exact model
+versions and the decoding settings, and, on route A, retain the human-coded
+sample. On route A, give the sample size, *f*, what human coding changed in
+each, the residual rate with its upper bound, and the agreement between the
+human coders. On route B, give the flagged
 proportion overall and per category, both versions of the main analysis, and a
 statement that no human standard was measured here and that the agreement
 reported is reliability among automated coders, not accuracy.
@@ -114,12 +116,14 @@ reported is reliability among automated coders, not accuracy.
 ## Reproducing the paper needs no credentials
 
 Every table and every figure comes from files already committed here. No account
-with any model provider is required and it costs nothing to run.
+with any model provider is required and it costs nothing to run. You need Python
+3.12 or later, because the pinned libraries do not install on older versions.
+The committed results were produced with Python 3.13 on macOS (Apple silicon).
 
 ```bash
 git clone https://github.com/xkiwilabs/Automated-Verbal-Response-Coding.git
 cd Automated-Verbal-Response-Coding
-python3 -m venv .venv && source .venv/bin/activate
+python3.13 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python analysis/run_all.py
 ```
@@ -234,7 +238,7 @@ Some things are easier to find if someone points at them.
 
 ## Licence
 
-Code is MIT ([`LICENSE`](LICENSE)). Data and outputs are CC BY 4.0
+Code is MIT ([`LICENSE`](LICENSE)). The codebook, data and outputs are CC BY 4.0
 ([`LICENSE-DATA`](LICENSE-DATA)).
 
 ## Citation

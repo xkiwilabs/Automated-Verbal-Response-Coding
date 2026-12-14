@@ -120,8 +120,9 @@ if dest.exists() and not force:
         print("  DIFFERS, although the coding matrix it was built from has not changed.\n"
               "  That points at this machine rather than at the data: a different PyTorch\n"
               "  or sentence-transformers build. The committed file is what the paper\n"
-              "  used and has been left alone. Pass --force to replace it anyway.")
-        raise SystemExit(1)
+              "  used and has been left alone, so every later step still reads the\n"
+              "  published probabilities. Pass --force to replace it anyway.")
+        raise SystemExit(0)
     print(f"{dest.name} exists but has a different shape; overwriting.")
 out.to_csv(dest, index=False)
 stamp.write_text(matrix_sha + "\n")

@@ -32,9 +32,9 @@ fraction the Results use as an example operating point.
 
 **`fig7_condition`** — six panels in two rows. The first five put disagreement
 with the human consensus against each experimental condition, for the LLM
-consensus (blue) and the typed-decision coder (purple) side by side, reporting
-Cramer's V and not significance, because at this sample size a negligible association still clears
-p < .001. Panel f is the convergent check (the typed-decision coder's mean confidence by
+consensus (blue) and the typed-decision coder (purple) side by side, with
+Cramer's V and p for each. Read V rather than p, because at this sample size a
+negligible association still clears p < .001. Panel f is the convergent check (the typed-decision coder's mean confidence by
 time-point, with 95% CIs; the human tie rates are in the text):
 where the humans split most the typed-decision coder was least confident, and
 neither pattern runs monotonically across the three time-points. Ties peak at

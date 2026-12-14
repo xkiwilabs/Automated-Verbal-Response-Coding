@@ -20,8 +20,8 @@ results. Two steps download a sentence-transformer model on first run (about
 | Fig. 5 — confidence against human disagreement | `analysis/make_fig_calibration.py` | `calibration_by_agreement_level.csv`, `calibration_vs_human_disagreement.csv` |
 | Fig. 6 — confidence-guided review | `analysis/make_fig_triage.py` | `combined-coding-matrix.csv`, `typesafe_per_response.csv`, `gemma_logprobs.csv` |
 | Fig. 7 — disagreement by condition, and the time-point check | `analysis/make_fig_condition.py` | `combined-coding-matrix.csv`, `response-corpus.csv`, `typesafe_per_response.csv` |
-| Fig. S1 — the behavioural task | reproduced from the parent study; not generated here | — |
-| Fig. S2 — label changes across runs, against human agreement | `analysis/make_fig_clustering.py` | `stability_runs.csv`, `combined-coding-matrix.csv` |
+| Supplementary Fig. 1 — the behavioural task | reproduced from the parent study; not generated here | — |
+| Supplementary Fig. 2 — label changes across runs, against human agreement | `analysis/make_fig_clustering.py` | `stability_runs.csv`, `combined-coding-matrix.csv` |
 
 Figure 7 is the one figure authored at its final printed size. Include it with
 no width argument; see `figures/README.md` for why.
@@ -30,13 +30,13 @@ no width argument; see `figures/README.md` for why.
 
 | Paper element | Produced by | Reads |
 |---|---|---|
-| Table 1 — coders | static table in the manuscript | — |
-| Table 2 — human agreement by category (LaTeX fragment) | `analysis/make_tables.py` | `per_category_human_agreement.csv` |
-| Table 3 — agreement summary, κ against the four humans | `analysis/run_bootstrap.py` | `kappa_with_ci.csv`, `differences_with_ci.csv` |
-| Table 4 — per-category recall against human consensus | `analysis/run_bootstrap.py` | `recall_with_ci.csv` |
+| Table 1 — human agreement by category (LaTeX fragment) | `analysis/make_tables.py` | `per_category_human_agreement.csv` |
+| Table 2 — agreement summary, κ against the four humans | `analysis/run_bootstrap.py` | `kappa_with_ci.csv`, `differences_with_ci.csv` |
+| Table 3 — per-category recall against human consensus | `analysis/run_bootstrap.py` | `recall_with_ci.csv` |
+| Table 4 — coders | static table in the manuscript | — |
 
-Table 2 is the only fragment the manuscript `\input`s from `outputs/tables/`, so
-no number in it is hand-typed. Tables 3 and 4 are typed into the manuscript from
+Table 1 is the only fragment the manuscript `\input`s from `outputs/tables/`, so
+no number in it is hand-typed. Tables 2 and 3 are typed into the manuscript from
 the CSVs named beside them. `make_tables.py` also writes two fragments the paper
 does not use; see below.
 
